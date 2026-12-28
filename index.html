@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aiden Vizueta</title>
+<meta name="claude:search" content="Personal engineering portfolio site. A 3D model of a spinning six-sided trading card display turns as you scroll, and each side tells one step of how it was designed, printed, broken and fixed. Below it are CAD versions, other projects and work, and contact links. Blue, black and white, with photos and short video clips.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mechanical engineering student at Arizona State. I design things in SolidWorks, print them, and fix what breaks.">
+<meta property="og:title" content="Aiden Vizueta, mechanical engineering">
+<meta property="og:description" content="My cousin needed a way to display his cards, so I designed one that spins. How I built it, broke it and fixed it.">
+<meta property="og:image" content="https://aidenvizueta.github.io/media/preview.jpg">
+<meta property="og:url" content="https://aidenvizueta.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231565b0' d='M16 1l13 7.5v15L16 31 3 23.500v-15z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#top">Aiden Vizueta</a>
+  <nav><a href="#build">Project</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<section class="turn">
+  <div class="stage" id="stage">
+    <img src="media/hero.jpg" alt="The finished display holding a Greninja card and a Stephen Curry card">
+    <canvas id="model" aria-label="3D model of the card display. Drag to spin it."></canvas>
+    <p class="hint">Drag it to spin it</p>
+  </div>
+  <div class="panels">
+    <div class="panel first">
+      <h1>Aiden Vizueta</h1>
+      <p class="lead">I'm a mechanical engineering student at Arizona State. I design things in SolidWorks, print them, and fix what breaks.</p>
+      <p>My younger cousin got sports cards for Christmas and had no good way to display them. He told me what it needed to do and how he wanted it to look, and I designed this. I collected cards when I was younger, so I wanted one too. Scroll to see how I built it.</p>
+      <p class="go"><a class="btn" href="#build">See the build</a><a class="btn line" href="Aiden_Vizueta_Resume.pdf" target="_blank" rel="noopener">Resume</a></p>
+    </div>
+    <div class="panel" id="build">
+      <h2>I found a frame online, but it didn't fit my printer</h2>
+      <p>It was 246.8 mm wide and my print bed is 220 mm. I had to cut it in half and glue it back together, so I decided to make my own that would fit in one print.</p>
+      <p class="small">Downloaded frame by Xeotype on MakerWorld.</p>
+    </div>
+    <div class="panel">
+      <h2>I sketched six sides that print as one piece</h2>
+      <p>A hexagon shows six cards and still fits the bed at 196 mm corner to corner. The sides lean back 6 degrees so the cards face up at you a little.</p>
+    </div>
+    <div class="panel">
+      <h2>The first slot wouldn't have held a card</h2>
+      <p><strong>The problem:</strong> checking the model before printing showed that the slot was cut from the wrong side of the wall. It left a flat step with no lip, so a card would have fallen forward.</p>
+      <p><strong>The fix:</strong> I moved the cut to start 1.5 mm inside the wall. That leaves a lip in front of the card that holds it in.</p>
+      <img class="fix" src="media/lip.jpg" loading="lazy" alt="CAD model of the slot with no lip on the left, and with a lip on the right">
+      <p class="small">Before on the left, after on the right.</p>
+    </div>
+    <div class="panel">
+      <h2>It spins on a post and a thin ring</h2>
+      <p>The body drops over a 20 mm post through a 20.6 mm hole. It rides on a raised ring instead of the whole base, so there's less rubbing.</p>
+    </div>
+    <div class="panel">
+      <h2>The prints started failing, so I fixed the cause</h2>
+      <p><strong>The body turned to spaghetti twice.</strong> It was tilted about 1 degree in the slicer, so only the front edge touched the bed. I laid it flat and it printed clean.</p>
+      <p><strong>The post snapped off my first base.</strong> It was mostly hollow, so I printed the next one with thicker walls, more infill and a rounded corner where the post meets the base.</p>
+    </div>
+    <div class="panel">
+      <h2>Now it holds six cards and spins</h2>
+      <p>The cards slide in from the top and stay in their hard cases the whole time. No glue in the body, and no hardware.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band asks">
+  <div class="wrap">
+    <h2>What my cousin asked for</h2>
+    <div class="three">
+      <div><h3>It spins all the way around</h3><p>The body sits on a post, so nothing stops it from turning. One push takes it more than a full turn.</p></div>
+      <div><h3>It's 3D, not a flat frame</h3><p>It has six sides, so there's a card facing you from any side of the table.</p></div>
+      <div><h3>It fits cards in their hard cases</h3><p>I measured a stack of cases and printed a small test slot first. All six cards slide in and stay protected.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band clips">
+  <div class="wrap">
+    <h2>Watch it spin</h2>
+    <div class="reel">
+      <figure class="big"><video src="media/spin.mp4" poster="media/spin.jpg" muted loop playsinline preload="metadata"></video><figcaption>Spinning by hand. The base is taped down here because it doesn't have rubber feet yet.</figcaption></figure>
+      <figure><video src="media/slide.mp4" poster="media/slide.jpg" muted loop playsinline preload="metadata"></video><figcaption>A card dropping into its slot.</figcaption></figure>
+      <figure><video src="media/lift.mp4" poster="media/lift.jpg" muted loop playsinline preload="metadata"></video><figcaption>The body lifts straight off the base.</figcaption></figure>
+    </div>
+    <p><button id="play" type="button">Pause clips</button></p>
+    <dl>
+      <div><dt>Size</dt><dd>196 mm</dd><dd>corner to corner, 111 mm tall</dd></div>
+      <div><dt>Print time</dt><dd>6 h 1 min</dd><dd>body and base, from the slicer</dd></div>
+      <div><dt>Plastic</dt><dd>246 g</dd><dd>of PLA, about $7.37</dd></div>
+      <div><dt>Printer</dt><dd>Creality K1</dd><dd>designed in SolidWorks</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band cad">
+  <div class="wrap">
+    <h2>From my sketch to version 3 in SolidWorks</h2>
+    <div class="trio">
+      <figure><img src="media/sketch-front.jpg" loading="lazy" alt="Pencil sketch of a six-sided display with a card on each side"><figcaption><b>Sketch.</b> Six sides, a card on each, and arrows for the spin.</figcaption></figure>
+      <figure><img src="media/cad1.jpg" loading="lazy" alt="CAD model of a six-sided body with a card slot on each side"><figcaption><b>Version 1.</b> Six card slots and solid walls.</figcaption></figure>
+      <figure><img src="media/cad2.jpg" loading="lazy" alt="CAD model with a 50 by 70 mm rectangle sketched through the middle"><figcaption><b>Version 2.</b> Added the hole it spins on. Here I'm sketching a 50 x 70 mm window.</figcaption></figure>
+      <figure><img src="media/cad3.jpg" loading="lazy" alt="CAD model with a window cut behind each card slot"><figcaption><b>Version 3.</b> Windows cut behind every card, so it uses less plastic where you don't see it.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band base">
+  <div class="wrap two">
+    <div>
+      <h2>A smaller ring made it spin easier</h2>
+      <p>On my first base, the whole thing turned with the body. The ring was too wide, so the rubbing had a long arm to push the base with.</p>
+      <p>Friction torque grows with the radius it acts at. Same weight and same plastic, so a smaller ring means less drag.</p>
+      <p class="eq"><i>T</i> = <i>μ</i> <i>W</i> <i>r</i></p>
+      <div class="bars">
+        <p><span>First base</span><b style="width:100%">51.5 mm</b></p>
+        <p class="hot"><span>Second base</span><b style="width:55.3%">28.5 mm</b></p>
+      </div>
+      <p>That's average ring radius, and it works out to about 45% less drag. I calculated that number and haven't measured it. Sanding and waxing the ring helped too.</p>
+    </div>
+    <figure><img src="media/bases.jpg" loading="lazy" alt="Two black printed bases side by side, one with a wide ring and one with a small ring"><figcaption>First base on the left, second on the right.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band broke">
+  <div class="wrap">
+    <h2>What broke and what fixed it</h2>
+    <div class="pair">
+      <figure><img src="media/spaghetti.jpg" loading="lazy" alt="Failed print with loose strands of plastic on the print bed"><figcaption><h3>The body failed twice</h3><p>The model was tilted about 1 degree in the slicer, so only the front edge touched the bed. The height gave it away: 114 mm instead of 111.4. I laid it flat and it printed clean.</p></figcaption></figure>
+      <figure><img src="media/snapped.jpg" loading="lazy" alt="First base with its post snapped off, showing a mostly hollow inside"><figcaption><h3>The post snapped off</h3><p>It was mostly hollow, with 2 walls and 15% infill. The second base has 6 walls, 40% infill and a 1.5 mm fillet where the post meets the disc.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band steps">
+  <div class="wrap">
+    <h2>Next steps for the display</h2>
+    <div class="two">
+      <div>
+        <h3>Version 2 would run by itself</h3>
+        <ul>
+          <li><strong>A motor</strong> in the base, so it turns slowly without a push.</li>
+          <li><strong>Lights</strong> to show off the cards.</li>
+          <li><strong>Phone control</strong> for the speed and the lights.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What I'd fix first</h3>
+        <ul>
+          <li><strong>Rubber feet</strong>, so the base grips the table without tape.</li>
+          <li><strong>A stronger body</strong>, printed hotter with thicker walls. Some layers have started to separate at one corner.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band next">
+  <div class="wrap">
+    <h2>In progress: landing gear stress analysis</h2>
+    <p>I'm learning finite element analysis on the landing gear of a friend's RC plane. It goes up here when it's finished.</p>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2>Other things I've worked on</h2>
+    <article><div><h3>Aqua Guard</h3><p>Mechanical and financial lead, ASU EPICS, fall 2026 to now</p></div>
+      <p>A floating device that checks water quality on fish and shrimp farms. I'm the only mechanical engineering student on a 10-person team of electrical engineering and computer science students. I'm leading the concepts for a sensor system that cleans itself and for anchoring the device in a pond. I also run the budget.</p></article>
+    <article><div><h3>Mini solar car</h3><p>Arizona State, fall 2025</p></div>
+      <p>I ran the motor torque calculations in MATLAB to help pick the motor, made hand-drawn orthographic drawings, and helped build the car with an Arduino.</p></article>
+    <article><div><h3>Mavix Property Services</h3><p>Co-founder, 2025 to now</p></div>
+      <p>A landscaping business I co-founded in northern New Jersey, with more than 30 customers. I write the quotes, talk with customers and do the work.</p></article>
+    <article><div><h3>Phi Kappa Theta</h3><p>Academic chair, 2026 to now</p></div>
+      <p>I run study sessions, tutor members and keep track of how the chapter is doing in class.</p></article>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About me</h2>
+      <p>I love solving problems, whether it's an everyday thing or something complicated. I like working through what failed, building the next prototype and trying again.</p>
+      <p>I'm studying mechanical engineering at Arizona State and graduate in May 2029. I'm still figuring out which field I want. I like design and robotics, and I'm interested in aerospace, so I'm taking on different kinds of projects to learn what each one is like.</p>
+      <p>Outside of school I play soccer, lift, hike and travel. I'm from New Jersey, and I'm a giant sports fan.</p>
+      <p><strong>I'm looking for a summer 2027 engineering internship.</strong></p>
+    </div>
+    <div>
+      <div id="contact"><h2>Contact</h2>
+      <p><a class="btn dark" href="Aiden_Vizueta_Resume.pdf" target="_blank" rel="noopener">View my resume</a></p>
+      <p><a href="mailto:avizueta@asu.edu">avizueta@asu.edu</a><br><a href="https://www.linkedin.com/in/aiden-vizueta-b897693a5">LinkedIn</a><br><a href="https://github.com/aidenvizueta">GitHub</a></p></div>
+      <h3>What I work with</h3>
+      <p>SolidWorks, MATLAB, Arduino, engineering drawings, 3D printing and prototyping.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><p>The trading cards belong to their publishers. The display is my own design. 3D view made with three.js.</p></footer>
+<script src="vendor/three.min.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
